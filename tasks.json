@@ -1,0 +1,120 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Backend Server",
+            "type": "shell",
+            "command": "cd \"${workspaceFolder}\"; javac -cp \"lib/*\" BackendServer.java; java -cp \".;lib/*\" BackendServer",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^(.*)$",
+                    "file": 1,
+                    "location": 2,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*Compiling.*$",
+                    "endsPattern": "^.*Server started.*$"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false,
+                "showReuseMessage": false
+            },
+            "runOptions": {
+                "runOn": "default"
+            }
+        },
+        {
+            "label": "Start Frontend Server",
+            "type": "shell",
+            "command": "python -m http.server 8082",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^(.*)$",
+                    "file": 1,
+                    "location": 2,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^.*Starting.*$",
+                    "endsPattern": "^.*Serving HTTP.*$"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false,
+                "showReuseMessage": false
+            },
+            "runOptions": {
+                "runOn": "default"
+            }
+        },
+        {
+            "label": "Stop All Servers",
+            "type": "shell",
+            "command": "Stop-Process -Name \"java\",\"python\" -Force -ErrorAction SilentlyContinue; Write-Host '✅ All servers stopped!' -ForegroundColor Green",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Start All Servers",
+            "dependsOn": [
+                "Start Backend Server",
+                "Start Frontend Server"
+            ],
+            "dependsOrder": "parallel",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Restart All Servers",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Stop All Servers",
+                "Start All Servers"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Open Webpage",
+            "type": "shell",
+            "command": "Start-Process \"http://localhost:8082/index-colorful.html\"",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Full Start (Servers + Webpage)",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Start All Servers",
+                "Open Webpage"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}
